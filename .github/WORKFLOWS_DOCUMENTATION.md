@@ -59,6 +59,12 @@ matrix:
 **Configuration**:
 Adjust `fail-on-severity` in the workflow if needed (options: low, moderate, high, critical).
 
+**Important Note**:
+This workflow requires GitHub Advanced Security for private repositories. The workflow is configured to automatically skip execution on private repositories without GHAS. For public repositories, it will run automatically. To enable on private repositories, you need to:
+1. Enable GitHub Advanced Security in repository settings
+2. Enable Dependency graph
+3. The workflow will then run automatically
+
 ### 4. Dependabot (`dependabot.yml`)
 
 **Purpose**: Automated dependency updates
@@ -86,10 +92,20 @@ Uncomment the relevant package ecosystem sections in `.github/dependabot.yml` ba
 - Labels PRs based on file patterns defined in `.github/labeler.yml`
 
 **Configuration**:
-Edit `.github/labeler.yml` to add custom labels and file patterns:
+Edit `.github/labeler.yml` to add custom labels and file patterns. The configuration uses the v5 format:
 ```yaml
 my-label:
-  - 'src/my-folder/**/*'
+  - changed-files:
+    - any-glob-to-any-file: 'src/my-folder/**/*'
+```
+
+For multiple patterns under the same label:
+```yaml
+my-label:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'src/**/*'
+      - 'lib/**/*'
 ```
 
 ### 6. Greetings (`greetings.yml`)
@@ -207,6 +223,22 @@ Common customizations:
 ### CodeQL not finding languages?
 - Update the `matrix.language` array in `codeql.yml`
 - Ensure you have supported source code
+
+### Dependency Review failing?
+- **Private repositories**: Requires GitHub Advanced Security (GHAS)
+- The workflow is configured to skip automatically on private repos without GHAS
+- To enable: Go to Settings → Security & analysis → Enable GitHub Advanced Security
+- **Public repositories**: Should work automatically
+
+### Auto Labeler failing?
+- Ensure `.github/labeler.yml` uses the correct v5 format
+- Each label should have `changed-files` with `any-glob-to-any-file` patterns
+- Verify YAML syntax is valid
+
+### "Action Required" status?
+- Some workflows require permissions to post comments
+- This is normal behavior and doesn't indicate a failure
+- The workflow completed successfully but couldn't post a comment
 
 ## 🎯 Best Practices
 
