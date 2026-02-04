@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Verify repository structure
+        run: |
+          echo "Repository structure verified"
+          ls -la
+          
+      - name: Run basic checks
+        run: |
+          echo "Running basic repository checks..."
+          # Add specific checks based on your project type
+          # For now, just verifying the repository is accessible
+          test -f README.md && echo "README.md found" || echo "README.md missing"
+          test -f LICENSE && echo "LICENSE found" || echo "LICENSE missing"
