@@ -1,0 +1,34 @@
+# Configuration for auto-labeling PRs based on changed files
+# Add labels based on file patterns
+
+documentation:
+  - '**/*.md'
+  - 'docs/**/*'
+
+workflows:
+  - '.github/workflows/**/*'
+
+dependencies:
+  - 'package.json'
+  - 'package-lock.json'
+  - 'yarn.lock'
+  - 'pom.xml'
+  - 'build.gradle'
+  - 'requirements.txt'
+  - 'Gemfile'
+  - 'go.mod'
+  - 'go.sum'
+
+tests:
+  - '**/*.test.*'
+  - '**/*.spec.*'
+  - '**/test/**/*'
+  - '**/tests/**/*'
+
+config:
+  - '**/*.json'
+  - '**/*.yml'
+  - '**/*.yaml'
+  - '**/*.toml'
+  - '**/*.ini'
+  - '.env*'
