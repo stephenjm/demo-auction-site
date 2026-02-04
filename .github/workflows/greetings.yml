@@ -1,0 +1,27 @@
+name: Greet New Contributors
+
+on:
+  pull_request:
+    types: [opened]
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  greeting:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Greet first-time contributors
+        uses: actions/first-interaction@v3
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          issue-message: |
+            👋 Thanks for opening your first issue! We appreciate your contribution to this project.
+            Please make sure you've provided all the necessary details and someone will get back to you soon.
+          pr-message: |
+            🎉 Thanks for opening your first pull request! We're excited to review your contribution.
+            Please make sure your PR follows our guidelines and all checks pass.
