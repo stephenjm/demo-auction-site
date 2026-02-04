@@ -7,7 +7,10 @@ We take the security of this project seriously. If you discover a security vulne
 ### How to Report
 
 1. **Do NOT** create a public GitHub issue for security vulnerabilities
-2. Email the maintainers directly at: [security contact - to be configured]
+2. Use GitHub's private vulnerability reporting feature:
+   - Go to the Security tab
+   - Click "Report a vulnerability"
+   - Fill in the details
 3. Include as much information as possible:
    - Type of vulnerability
    - Steps to reproduce
