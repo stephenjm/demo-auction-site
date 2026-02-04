@@ -1,34 +1,44 @@
 # Configuration for auto-labeling PRs based on changed files
 # Add labels based on file patterns
+# Format for actions/labeler@v5
 
 documentation:
-  - '**/*.md'
-  - 'docs/**/*'
+  - changed-files:
+    - any-glob-to-any-file: '**/*.md'
+  - changed-files:
+    - any-glob-to-any-file: 'docs/**/*'
 
 workflows:
-  - '.github/workflows/**/*'
+  - changed-files:
+    - any-glob-to-any-file: '.github/workflows/**/*'
 
 dependencies:
-  - 'package.json'
-  - 'package-lock.json'
-  - 'yarn.lock'
-  - 'pom.xml'
-  - 'build.gradle'
-  - 'requirements.txt'
-  - 'Gemfile'
-  - 'go.mod'
-  - 'go.sum'
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'package.json'
+      - 'package-lock.json'
+      - 'yarn.lock'
+      - 'pom.xml'
+      - 'build.gradle'
+      - 'requirements.txt'
+      - 'Gemfile'
+      - 'go.mod'
+      - 'go.sum'
 
 tests:
-  - '**/*.test.*'
-  - '**/*.spec.*'
-  - '**/test/**/*'
-  - '**/tests/**/*'
+  - changed-files:
+    - any-glob-to-any-file:
+      - '**/*.test.*'
+      - '**/*.spec.*'
+      - '**/test/**/*'
+      - '**/tests/**/*'
 
 config:
-  - '**/*.json'
-  - '**/*.yml'
-  - '**/*.yaml'
-  - '**/*.toml'
-  - '**/*.ini'
-  - '.env*'
+  - changed-files:
+    - any-glob-to-any-file:
+      - '**/*.json'
+      - '**/*.yml'
+      - '**/*.yaml'
+      - '**/*.toml'
+      - '**/*.ini'
+      - '.env*'
